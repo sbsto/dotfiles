@@ -77,12 +77,6 @@ local plugins = {
 			date_format = "%m-%d-%Y",
 		},
 	},
-	{
-		"supermaven-inc/supermaven-nvim",
-		config = function()
-			require("supermaven-nvim").setup({})
-		end,
-	},
 
 	-- formatter
 	{
