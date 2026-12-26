@@ -36,7 +36,6 @@
 	helper = 
 	helper = !gh auth git-credential
 
-  path = ~/dotfiles/config/git/air.ini
-
 [include]
+  path = ~/.config/git/air.ini
   path = ~/.config/git/config.local

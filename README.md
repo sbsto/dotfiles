@@ -1,17 +1,17 @@
 # dotfiles
 
-Unified cross-machine dotfiles for macOS and Linux, managed with [mise](https://mise.jdx.dev/dotfiles.html).
+Unified cross-machine dotfiles for macOS and Linux, organized as Stow-style trees mirroring `~` and managed with [mise](https://mise.jdx.dev/dotfiles.html) `[dotfile_groups]` (`manifest = "git"`).
 
 > This repository is **public**. Never commit secrets, tokens, `gh/hosts.yml`, `ssh/config.local`, Tailscale/LAN hostnames, encrypted blobs, or private 1Password vault references. Keep host-local overrides and secrets in `0600` files outside Git.
 
 ## Setup
 
-1. Link the bootstrap config:
+1. Bootstrap `mise` config (once per machine):
    ```sh
    mkdir -p ~/.config/mise
-   ln -s ~/dotfiles/mise.toml ~/.config/mise/config.toml
+   ln -s ~/dotfiles/common/.config/mise/* ~/.config/mise/
    ```
-2. Preview and apply targeted file symlinks:
+2. Preview and apply tracked symlinks (`common/` + current OS group):
    ```sh
    mise dot diff
    mise dot apply
@@ -27,23 +27,28 @@ Unified cross-machine dotfiles for macOS and Linux, managed with [mise](https://
 
 ## Layout
 
-- `mise.toml` — shared tools, env defaults, and `[dotfiles]` entries (with OS `variants`).
-- `bin/` — Linux helper CLIs (`lab-browser`, `lab-secrets`).
-- `config/agents/` — shared agent skills manifest (`cloudflare-skills.{json,md}`), `lab-browser` skill, and browser runner.
-- `config/fish/config.fish` — unified interactive shell (macOS + Linux). Login shell stays POSIX-safe (`bash`/`zsh`).
-- `config/ghostty/config` — macOS Ghostty config (launches Homebrew Fish).
-- `config/git/` — shared Git config and allowed signers (`air.ini` enables Secretive SSH signing on macOS via `includeIf`; `~/.config/git/config.local` stays host-local).
-- `config/gh/config.yml` — `gh` preferences (`hosts.yml` stays host-local).
-- `config/nvim/` — Neovim config (folded directly into this repo, deployed with `symlink-each`).
-- `config/rex/init.lua` — Rex keybindings, `mgr` hook, and optional Linux `secrets` plugin guard.
-- `config/rex/secrets/` — standalone Rex Secrets panel (Linux).
-- `config/ssh/config` — macOS Secretive `IdentityAgent` (`config.local` stays host-local).
-- `config/starship/config.toml` — Starship prompt config.
-- `config/zsh/` — temporary macOS fallback until Fish transition is finalized.
+Each top-level directory mirrors `~` and is deployed with `mode = "symlink-each"` and `manifest = "git"` (so untracked/ignored files like `node_modules/`, `.claude/`, `.DS_Store`, and `*.local*` are never symlinked).
+
+- `common/` — shared across macOS and Linux:
+  - `.config/mise/` — `miserc.toml` (`auto_env = true`), `config.toml` (shared tools & settings), `config.linux.toml`, `config.macos.toml`
+  - `.gitconfig`, `.config/git/allowed_signers` — shared Git config (`~/.config/git/air.ini` and `~/.config/git/config.local` are included if present)
+  - `.config/gh/config.yml` — `gh` preferences (`hosts.yml` stays host-local)
+  - `.config/fish/config.fish` — unified interactive shell
+  - `.config/nvim/` — Neovim config
+  - `.config/rex/init.lua` — Rex keybindings, `mgr` hook, and optional Linux `secrets` plugin guard
+  - `.config/starship/config.toml` — Starship prompt config
+- `macos/` — macOS-only:
+  - `.config/brewfile/Brewfile`, `.config/ghostty/config`, `.config/git/air.ini`, `.ssh/config`
+  - `.zshrc`, `.config/zsh/` — macOS login-shell fallback
+- `linux/` — Linux-only:
+  - `.local/bin/{lab-browser,lab-secrets}` — helper CLIs
+  - `.local/share/lab-browser/` — Playwright runner (`node_modules/` stays untracked locally)
+  - `.agents/cloudflare-skills.{json,md}`, `.agents/skills/lab-browser/` — pinned skills manifest and `lab-browser` skill
+  - `.config/rex/secrets/` — standalone Rex Secrets panel
 
 ## Host-local secrets (untracked, `0600`)
 
-- `~/.config/mise/config.local.toml` — machine-specific tools, settings, and age-encrypted env vars (e.g., local `age` key on macOS; TPM 2.0 `age.key_file`, encrypted env vars, and extra Linux tools on LAB).
-- `~/.config/mise/vaults.toml`, `~/.config/mise/recipients.txt`, `~/.config/mise/tpm.txt` — LAB TPM 2.0 vault configuration (kept strictly outside this public repo).
+- `~/.config/mise/config.local.toml` — machine-specific tools, settings, and age-encrypted env vars (local `age` key on macOS; TPM 2.0 `age.key_file`, encrypted env vars, and extra Linux tools on LAB).
+- `~/.config/mise/vaults.toml`, `~/.config/mise/recipients.txt`, `~/.config/mise/tpm.txt` — LAB TPM 2.0 vault configuration (strictly outside Git).
 - `~/.config/age/` — host-local `age` identity files (`0700` dir, `0600` key; never committed).
 - `~/.config/git/config.local`, `~/.ssh/config.local`, `~/.config/gh/hosts.yml`, `~/.codex/config.toml`, `~/.gemini/config/mcp_config.json`, `~/.config/opencode/opencode.jsonc`, `~/.config/opencode/service.json` — always host-local and never committed.

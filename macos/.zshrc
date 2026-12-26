@@ -4,12 +4,12 @@ export EDITOR=nvim
 export VISUAL=nvim
 export SSH_AUTH_SOCK=$HOME/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh
 
-plugins_file="${ZDOTDIR:-$HOME}/dotfiles/config/zsh/plugins.txt"
-static_file="${ZDOTDIR:-$HOME}/dotfiles/config/zsh/plugins.zsh"
+plugins_file="${ZDOTDIR:-$HOME}/.config/zsh/plugins.txt"
+static_file="${ZDOTDIR:-$HOME}/.config/zsh/plugins.zsh"
 
 [[ -f "$plugins_file" ]] || touch "$plugins_file"
 
-fpath=(${ZDOTDIR:-$HOME}/dotfiles/config/zsh/antidote/functions $fpath)
+fpath=(${ZDOTDIR:-$HOME}/.config/zsh/antidote/functions $fpath)
 autoload -Uz antidote
 autoload -Uz compinit && compinit
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -20,7 +20,7 @@ fi
 
 source "$static_file"
 
-for config_file in "${ZDOTDIR:-$HOME}/dotfiles/config/zsh/"*.zsh; do
+for config_file in "${ZDOTDIR:-$HOME}/.config/zsh/"*.zsh; do
   if [[ "$config_file" != "$plugins_file" && "$config_file" != "$static_file" ]]; then
     source "$config_file"
   fi

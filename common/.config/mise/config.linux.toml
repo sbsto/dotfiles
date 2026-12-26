@@ -1,0 +1,9 @@
+[tools]
+fish = "latest"
+
+[dotfile_groups.linux]
+root = "linux"
+target = "~"
+mode = "symlink-each"
+manifest = "git"
+exclude = ["**/README.md"]

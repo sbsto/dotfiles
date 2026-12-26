@@ -1,0 +1,31 @@
+[tools]
+age = "latest"
+bat = "latest"
+delta = "latest"
+fd = "latest"
+fzf = "latest"
+github-cli = "latest"
+neovim = "latest"
+ripgrep = "latest"
+starship = "latest"
+usage = "latest"
+zoxide = "latest"
+"github:sbsto/mgr" = "latest"
+
+[env]
+PAGER = "less -S"
+
+[settings]
+dotfiles.root = "~/dotfiles"
+versions_host_exclude = ["github:sbsto/mgr"]
+minimum_release_age_excludes = ["github:sbsto/mgr"]
+
+[settings.github]
+credential_command = '~/.local/share/mise/installs/github-cli/latest/.mise-bins/gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
+
+[dotfile_groups.common]
+root = "common"
+target = "~"
+mode = "symlink-each"
+manifest = "git"
+exclude = ["**/README.md"]

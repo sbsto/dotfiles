@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 umask 077
-dir=$(dirname "$(readlink -f "$0")")/../config/agents/browser
+dir=$(dirname "$(readlink -f "$0")")/../share/lab-browser
 if [[ $# == 0 && -t 0 || ${1:-} == --help ]]; then
   cat <<'HELP'
 lab-browser URL [WIDTHxHEIGHT] [shot.png]   (default 1280x800)

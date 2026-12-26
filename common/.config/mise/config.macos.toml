@@ -1,0 +1,6 @@
+[dotfile_groups.macos]
+root = "macos"
+target = "~"
+mode = "symlink-each"
+manifest = "git"
+exclude = ["**/README.md"]
