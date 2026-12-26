@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/cloudflare/skills",
+  "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "prompt": "https://developers.cloudflare.com/agent-setup/prompt.md",
+  "destination": "~/.agents/skills",
+  "skills": {
+    "agents-sdk": "3d084695b17b031816a51809a18bea1a4cdbd051c50f932c38de81d20231f997",
+    "artifacts": "0975cae12b457d086f64b05a461e8ecbfeafdc070761b3227902481ba69470f1",
+    "basin": "0240da04e84e59199aff12b66db5185b09eb4d81d3aedc26472492ce20d050cb",
+    "cf-cli": "6db43800f3f0371123a8d28933b2eb137411c48c8a876304a33c54110b177d3b",
+    "cloudflare": "71234ecf0a044424547c3e763cfe7d9bfdee3664d17d12f79cd48f5d83b7b9b6",
+    "cloudflare-app-bootstrap": "81868d371d40f4f2b5cc2286fe41a8c99d8e5685307a5faa4169b37a8821e140",
+    "cloudflare-email-service": "7b456faac5538060f5d94111e9979af7a7b60799aaed39602c5d43fef24046f5",
+    "cloudflare-one": "45b32d9cac525ec58a82064d351bb1b2a93444ad28bfb489e46ed9fd54c65365",
+    "cloudflare-one-migrations": "ea4a24c3f9f0f78b897aaae49ff71e8e3a2b77411289f64cbaa4094e6f592a2e",
+    "durable-objects": "3a7d5e1d8fb2a083291616555195ee1eefa6a2da58d823a8addd766e0af0da7c",
+    "flagship": "8e0c70f7598f4935e192c16318048186459735b2fbc3e666029e3e74bd658ab4",
+    "frameworks-on-cloudflare": "9e9cb7fc8e26a7c90bb0adb6de59efee4ed1069e2f323d949d868b916069e76b",
+    "gateway-workers": "e00daac88b1d18c68f3bd762e432f6a7f285ab63c3d8e62915d54a253c154443",
+    "k2": "93857ee66ac4a19bc0583140490da6880d1b64c68aec65f4f4dd814e167c0f6a",
+    "programmable-flow-protection": "5528be05906a80b71a245781f7c25911f6ac22846c717c6e6b65c72999345c2d",
+    "sandbox-migrate-to-next": "0db95ad86389dff3c97959231e6f19925d3c1550479e7315c5c09d8ab302dfe6",
+    "sandbox-next": "8997dbfc6185268f3fe22269ae2344c2f5961277244342f3b8b5baa424246f9d",
+    "sandbox-stable": "03272bea579ac71eda396e4df4a57ef3796ba1e806cd33ed7333a55933737ad2",
+    "web-perf": "91e3614f3cf8394eb6087c29687f994e3220291815fe8edd4263125318d8defa",
+    "workers-best-practices": "3b797e682ef700e5da5e205709c5626a47c0b0bf1060b9d0a6d3ab995652a18e",
+    "workers-development": "90f1885d25c2f2bdd4af5e07a1317e27381e4fa6a7fe4a2eba2392930aee81c8",
+    "workers-profiling": "6cb653dd79e2b5de86a59136591117ccd9de64b0ad02533df119b32933577887",
+    "wrangler": "95ccdf63622bf0515b6fd2a0c2f6ceea6cd148000bc644953a6e2f6b711f2a5c"
+  }
+}

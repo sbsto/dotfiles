@@ -1,9 +1,10 @@
 [tools]
-1password = "latest"
+1password = { version = "latest", os = ["macos"] }
 age = "latest"
 bat = "latest"
 delta = "latest"
 fd = "latest"
+fish = { version = "latest", os = ["linux"] }
 fzf = "latest"
 github-cli = "latest"
 neovim = "latest"
@@ -28,21 +29,44 @@ _.file = "~/.config/mise/.env.json"
 PAGER = "less -S"
 
 [settings]
+use_versions_host = false
 minimum_release_age_excludes = ["github:sbsto/mgr"]
+
+[settings.github]
+credential_command = "sh -c 'PATH=\"$HOME/.local/share/mise/installs/github-cli/latest/.mise-bins:$HOME/.local/share/mise/shims:/opt/homebrew/bin:/usr/local/bin:$PATH\" exec gh auth token'"
 
 [dotfiles]
 # Shared cross-platform configs (targeted file symlinks, never whole-dir symlinks)
-"~/.gitconfig" = { source = "config/git/config.ini", mode = "symlink" }
-"~/.config/git/allowed_signers" = { source = "config/git/allowed_signers", mode = "symlink" }
-"~/.config/gh/config.yml" = { source = "config/gh/config.yml", mode = "symlink" }
-"~/.config/starship/config.toml" = { source = "config/starship/config.toml", mode = "symlink" }
-"~/.config/fish/config.fish" = { source = "config/fish/config.fish", mode = "symlink" }
-"~/.config/rex/init.lua" = { source = "config/rex/init.lua", mode = "symlink" }
-"~/.config/nvim" = { source = "config/nvim", mode = "symlink-each", exclude = [".claude/**", ".git/**", ".DS_Store"] }
+"~/.gitconfig" = { source = "~/dotfiles/config/git/config.ini", mode = "symlink" }
+"~/.config/git/allowed_signers" = { source = "~/dotfiles/config/git/allowed_signers", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "~/dotfiles/config/gh/config.yml", mode = "symlink" }
+"~/.config/starship/config.toml" = { source = "~/dotfiles/config/starship/config.toml", mode = "symlink" }
+"~/.config/fish/config.fish" = { source = "~/dotfiles/config/fish/config.fish", mode = "symlink" }
+"~/.config/rex/init.lua" = { source = "~/dotfiles/config/rex/init.lua", mode = "symlink" }
+"~/.config/nvim" = { source = "~/dotfiles/config/nvim", mode = "symlink-each", exclude = [".claude/**", ".git/**", ".DS_Store"] }
 
 # macOS-only configs
-"~/.config/ghostty/config" = { source = "config/ghostty/config", mode = "symlink", variants = [{ os = "macos" }] }
-"~/.config/brewfile/Brewfile" = { source = "config/brewfile/Brewfile", mode = "symlink", variants = [{ os = "macos" }] }
-"~/.ssh/config" = { source = "config/ssh/config", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/ghostty/config" = { source = "~/dotfiles/config/ghostty/config", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/brewfile/Brewfile" = { source = "~/dotfiles/config/brewfile/Brewfile", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.ssh/config" = { source = "~/dotfiles/config/ssh/config", mode = "symlink", variants = [{ os = "macos" }] }
 # Temporary zsh fallback until Fish transition is finalized
-"~/.zshrc" = { source = "config/zsh/.zshrc", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.zshrc" = { source = "~/dotfiles/config/zsh/.zshrc", mode = "symlink", variants = [{ os = "macos" }] }
+
+# Linux-only configs
+"~/.local/bin/lab-browser" = { source = "~/dotfiles/bin/lab-browser", mode = "symlink", variants = [{ os = "linux" }] }
+"~/.agents/skills/lab-browser" = { source = "~/dotfiles/config/agents/lab-browser", mode = "symlink", variants = [{ os = "linux" }] }
+"~/.local/bin/lab-secrets" = { source = "~/dotfiles/bin/lab-secrets", mode = "symlink", variants = [{ os = "linux" }] }
+"~/.config/rex/secrets" = { source = "~/dotfiles/config/rex/secrets", mode = "symlink", variants = [{ os = "linux" }] }
+
+[tasks."mgr:upgrade"]
+description = "Upgrade github:sbsto/mgr (bypassing the 1h version cache) and refresh the macOS pane"
+run = """
+set -eu
+MISE_FETCH_REMOTE_VERSIONS_CACHE=0 mise upgrade github:sbsto/mgr
+if [ "$(uname -s)" = "Darwin" ]; then
+  bin=$(mise which mgr 2>/dev/null || mise which mgr-local 2>/dev/null || true)
+  [ -n "$bin" ] && exec "$bin"
+  echo "mgr binary not found via mise which" >&2
+  exit 1
+fi
+"""
