@@ -1,0 +1,48 @@
+[tools]
+1password = "latest"
+age = "latest"
+bat = "latest"
+delta = "latest"
+fd = "latest"
+fzf = "latest"
+github-cli = "latest"
+neovim = "latest"
+ripgrep = "latest"
+starship = "latest"
+usage = "latest"
+zoxide = "latest"
+
+[tools."github:sbsto/mgr"]
+version = "latest"
+
+[tools."github:sbsto/mgr".platforms.macos-arm64]
+asset_pattern = "mgr-darwin-arm64.tar.gz"
+bin = "mgr"
+
+[tools."github:sbsto/mgr".platforms.linux-x64]
+asset_pattern = "mgr-linux-amd64.tar.gz"
+bin = "mgr"
+
+[env]
+_.file = "~/.config/mise/.env.json"
+PAGER = "less -S"
+
+[settings]
+minimum_release_age_excludes = ["github:sbsto/mgr"]
+
+[dotfiles]
+# Shared cross-platform configs (targeted file symlinks, never whole-dir symlinks)
+"~/.gitconfig" = { source = "config/git/config.ini", mode = "symlink" }
+"~/.config/git/allowed_signers" = { source = "config/git/allowed_signers", mode = "symlink" }
+"~/.config/gh/config.yml" = { source = "config/gh/config.yml", mode = "symlink" }
+"~/.config/starship/config.toml" = { source = "config/starship/config.toml", mode = "symlink" }
+"~/.config/fish/config.fish" = { source = "config/fish/config.fish", mode = "symlink" }
+"~/.config/rex/init.lua" = { source = "config/rex/init.lua", mode = "symlink" }
+"~/.config/nvim" = { source = "config/nvim", mode = "symlink-each", exclude = [".claude/**", ".git/**", ".DS_Store"] }
+
+# macOS-only configs
+"~/.config/ghostty/config" = { source = "config/ghostty/config", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.config/brewfile/Brewfile" = { source = "config/brewfile/Brewfile", mode = "symlink", variants = [{ os = "macos" }] }
+"~/.ssh/config" = { source = "config/ssh/config", mode = "symlink", variants = [{ os = "macos" }] }
+# Temporary zsh fallback until Fish transition is finalized
+"~/.zshrc" = { source = "config/zsh/.zshrc", mode = "symlink", variants = [{ os = "macos" }] }

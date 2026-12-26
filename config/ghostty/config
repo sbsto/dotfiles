@@ -18,3 +18,5 @@ font-family = RobotoMono Nerd Font Mono
 resize-overlay = never
 macos-titlebar-style = tabs
 font-size = 15 
+keybind = shift+enter=text:\x1b\r
+command = /opt/homebrew/bin/fish

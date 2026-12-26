@@ -1,0 +1,42 @@
+# Secrets, credentials, and host-local environment files
+.env
+.env.*
+.env.json
+*.env.json
+*.local
+*.local.toml
+*.local.json
+config.local
+hosts.yml
+auth.json
+service.json
+credentials.json
+settings.local.json
+*.secret*
+
+# Encryption keys, identities, and recovery material
+tpm.txt
+age.txt
+RECOVERY-*
+*.key
+*.pem
+*.age
+id_rsa*
+id_ed25519*
+id_ecdsa*
+
+# Agent configs containing host-local tokens or state
+config/codex/
+config/gemini/
+config/opencode/service.json
+**/.claude/settings.local.json
+
+# Legacy zsh plugin cache
+antidote/
+plugins.zsh
+
+# OS, editor, and runtime artifacts
+.DS_Store
+*.log
+nvim.log
+node_modules/

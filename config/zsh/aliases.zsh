@@ -36,4 +36,10 @@ alias pt='pnpm test'
 alias px='pnpm dlx'
 alias pnpx='pnpm dlx'
 
+alias b='bun'
+alias bi='bun install'
+alias bt='bun test'
+alias bx='bunx'
+alias br='bun run'
+
 alias v='nvim'
