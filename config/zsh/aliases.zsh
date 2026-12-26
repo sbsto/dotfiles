@@ -1,5 +1,10 @@
-alias ls='ls -GF --color=auto'
-alias ll='ls -lahF --color=auto'
+if [[ "$(uname -s)" == "Darwin" ]]; then
+  alias ls='ls -GF'
+  alias ll='ls -lahF'
+else
+  alias ls='ls -F --color=auto'
+  alias ll='ls -lahF --color=auto'
+fi
 
 alias c='clear'
 alias x='exit'
@@ -10,7 +15,6 @@ alias gaa='git add -A'
 alias gcm='git commit -m'
 alias gcam='git add -A && git commit -m'
 alias gco='git checkout'
-alias grm='git checkout $(git symbolic-ref refs/remotes/origin/HEAD | sed "s@^refs/remotes/origin/@@")'
 alias gcb='git checkout -b'
 alias gs='git status'
 alias gp='git push'

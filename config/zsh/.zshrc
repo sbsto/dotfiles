@@ -26,8 +26,8 @@ for config_file in "${ZDOTDIR:-$HOME}/dotfiles/config/zsh/"*.zsh; do
   fi
 done
 
-eval "$(~/.local/bin/mise activate zsh)"
 eval "$(/opt/homebrew/bin/brew shellenv)"
+eval "$(~/.local/bin/mise activate zsh)"
 eval "$(starship init zsh)"
 eval "$(opam env)"
 eval "$(zoxide init zsh)"
