@@ -14,13 +14,13 @@ zoxide = "latest"
 
 [tools."github:sbsto/homebrew-tap"]
 version = "latest"
-bin = "embo"
+bin = "inko"
 
 [tools."github:sbsto/homebrew-tap".platforms]
-linux-x64 = { asset_pattern = "embo-linux-amd64.tar.gz" }
-linux-arm64 = { asset_pattern = "embo-linux-arm64.tar.gz" }
-macos-arm64 = { asset_pattern = "embo-darwin-arm64.tar.gz" }
-macos-x64 = { asset_pattern = "embo-darwin-amd64.tar.gz" }
+linux-x64 = { asset_pattern = "inko-linux-amd64.tar.gz" }
+linux-arm64 = { asset_pattern = "inko-linux-arm64.tar.gz" }
+macos-arm64 = { asset_pattern = "inko-darwin-arm64.tar.gz" }
+macos-x64 = { asset_pattern = "inko-darwin-amd64.tar.gz" }
 
 [env]
 PAGER = "less -S"

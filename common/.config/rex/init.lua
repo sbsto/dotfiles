@@ -11,7 +11,9 @@ local function installed(name)
   file:close()
   return true
 end
-if installed("embo") then
+if installed("inko") then
+  require("inko.init")
+elseif installed("embo") then
   require("embo.init")
 elseif installed("mgr") then
   require("mgr.init")
