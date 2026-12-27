@@ -11,15 +11,22 @@ starship = "latest"
 tree-sitter = "latest"
 usage = "latest"
 zoxide = "latest"
-"github:sbsto/mgr" = "latest"
+
+[tools."github:sbsto/homebrew-tap"]
+version = "latest"
+bin = "embo"
+
+[tools."github:sbsto/homebrew-tap".platforms]
+linux-x64 = { asset_pattern = "embo-linux-amd64.tar.gz" }
+macos-arm64 = { asset_pattern = "embo-darwin-arm64.tar.gz" }
 
 [env]
 PAGER = "less -S"
 
 [settings]
 dotfiles.root = "~/dotfiles"
-versions_host_exclude = ["github:sbsto/mgr"]
-minimum_release_age_excludes = ["github:sbsto/mgr"]
+versions_host_exclude = ["github:sbsto/homebrew-tap"]
+minimum_release_age_excludes = ["github:sbsto/homebrew-tap"]
 
 [settings.github]
 credential_command = '~/.local/share/mise/installs/github-cli/latest/.mise-bins/gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
