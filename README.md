@@ -39,8 +39,8 @@ Each top-level directory mirrors `~` and is deployed with `mode = "symlink-each"
   - `.config/starship/config.toml` — Starship prompt config
 - `macos/` — macOS-only:
   - `.config/brewfile/Brewfile`, `.config/ghostty/config`, `.config/git/air.ini`, `.ssh/config`
-  - `.zshrc`, `.config/zsh/` — macOS login-shell fallback
 - `linux/` — Linux-only:
+  - `.bashrc` — interactive-only handoff to `mise`-managed Fish (keeps `/bin/bash` as login shell)
   - `.local/bin/{lab-browser,lab-secrets}` — helper CLIs
   - `.local/share/lab-browser/` — Playwright runner (`node_modules/` stays untracked locally)
   - `.agents/cloudflare-skills.{json,md}`, `.agents/skills/lab-browser/` — pinned skills manifest and `lab-browser` skill

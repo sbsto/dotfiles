@@ -31,10 +31,6 @@ config/gemini/
 config/opencode/service.json
 **/.claude/settings.local.json
 
-# Legacy zsh plugin cache
-antidote/
-plugins.zsh
-
 # OS, editor, and runtime artifacts
 .DS_Store
 *.log
