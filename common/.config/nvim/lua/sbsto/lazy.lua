@@ -39,10 +39,9 @@ local plugins = {
 	},
 	{
 		"nvim-treesitter/nvim-treesitter",
-		run = ":TSUpdate",
-	},
-	{
-		"nvim-treesitter/playground",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 	},
 	{
 		"neovim/nvim-lspconfig",
