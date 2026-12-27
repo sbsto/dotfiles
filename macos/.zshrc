@@ -1,3 +1,21 @@
+# Hand interactive TTY shells off to Homebrew Fish while keeping /bin/zsh
+# as the login shell (zero sudo; scripts, SSH commands, and agents unaffected).
+if [[ -o interactive && -t 0 && -t 1 && -z ${ZSH_EXECUTION_STRING:-} ]]; then
+  _fish_bin="/opt/homebrew/bin/fish"
+  _parent_comm="$(command ps -o comm= -p "$PPID" 2>/dev/null)"
+  _parent_comm="${_parent_comm##*/}"
+  _parent_comm="${_parent_comm//[[:space:]]/}"
+  _parent_comm="${_parent_comm#-}"
+  if [[ $_parent_comm != fish && -x $_fish_bin ]]; then
+    if [[ -o login ]]; then
+      exec "$_fish_bin" -l
+    else
+      exec "$_fish_bin"
+    fi
+  fi
+  unset _fish_bin _parent_comm
+fi
+
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 export STARSHIP_CONFIG=$HOME/.config/starship/config.toml
 export EDITOR=nvim
