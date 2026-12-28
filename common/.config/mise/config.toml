@@ -13,7 +13,7 @@ usage = "latest"
 zoxide = "latest"
 
 [tools."github:sbsto/homebrew-tap"]
-version = "latest"
+version = "0.2.7"
 bin = "inko"
 
 [tools."github:sbsto/homebrew-tap".platforms]
