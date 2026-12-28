@@ -12,23 +12,11 @@ tree-sitter = "latest"
 usage = "latest"
 zoxide = "latest"
 
-[tools."github:sbsto/homebrew-tap"]
-version = "latest"
-version_prefix = "v"
-
-[tools."github:sbsto/homebrew-tap".platforms]
-linux-x64 = { asset_pattern = "inko-linux-amd64.tar.gz" }
-linux-arm64 = { asset_pattern = "inko-linux-arm64.tar.gz" }
-macos-arm64 = { asset_pattern = "inko-darwin-arm64.tar.gz" }
-macos-x64 = { asset_pattern = "inko-darwin-amd64.tar.gz" }
-
 [env]
 PAGER = "less -S"
 
 [settings]
 dotfiles.root = "~/dotfiles"
-versions_host_exclude = ["github:sbsto/homebrew-tap"]
-minimum_release_age_excludes = ["github:sbsto/homebrew-tap"]
 
 [settings.github]
 credential_command = '~/.local/share/mise/installs/github-cli/latest/.mise-bins/gh auth token --hostname "$MISE_CREDENTIAL_HOST"'

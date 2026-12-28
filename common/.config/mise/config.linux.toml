@@ -1,6 +1,18 @@
 [tools]
 fish = "latest"
 
+[tools."github:sbsto/homebrew-tap"]
+version = "latest"
+version_prefix = "v"
+
+[tools."github:sbsto/homebrew-tap".platforms]
+linux-x64 = { asset_pattern = "inko-linux-amd64.tar.gz" }
+linux-arm64 = { asset_pattern = "inko-linux-arm64.tar.gz" }
+
+[settings]
+versions_host_exclude = ["github:sbsto/homebrew-tap"]
+minimum_release_age_excludes = ["github:sbsto/homebrew-tap"]
+
 [dotfile_groups.linux]
 root = "linux"
 target = "~"
