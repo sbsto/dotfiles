@@ -13,14 +13,10 @@ local function installed(name)
 end
 if installed("inko") then
   require("inko.init")
-elseif installed("embo") then
-  require("embo.init")
 elseif installed("mgr") then
   require("mgr.init")
 end
 
-local secrets = io.open((os.getenv("HOME") or "") .. "/.config/rex/secrets/init.lua", "r")
-if secrets then
-  secrets:close()
+if installed("secrets") then
   require("secrets.init")
 end

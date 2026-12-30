@@ -1,3 +1,0 @@
-# ghostty
-
-ghostty config

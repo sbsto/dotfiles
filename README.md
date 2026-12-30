@@ -35,7 +35,7 @@ Each top-level directory mirrors `~` and is deployed with `mode = "symlink-each"
   - `.config/gh/config.yml` — `gh` preferences (`hosts.yml` stays host-local)
   - `.config/fish/config.fish` — unified interactive shell
   - `.config/nvim/` — Neovim config
-  - `.config/rex/init.lua` — Rex keybindings, `mgr` hook, and optional Linux `secrets` plugin guard
+  - `.config/rex/init.lua` — Rex keybindings, `inko`/`mgr` hook, and optional Linux `secrets` plugin guard
   - `.config/starship/config.toml` — Starship prompt config
 - `macos/` — macOS-only:
   - `.config/brewfile/Brewfile`, `.config/ghostty/config`, `.config/git/air.ini`, `.ssh/config`
