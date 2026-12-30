@@ -15,6 +15,7 @@ settings.local.json
 *.secret*
 
 # Encryption keys, identities, and recovery material
+allowed_signers
 tpm.txt
 age.txt
 RECOVERY-*

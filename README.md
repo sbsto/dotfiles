@@ -31,7 +31,7 @@ Each top-level directory mirrors `~` and is deployed with `mode = "symlink-each"
 
 - `common/` — shared across macOS and Linux:
   - `.config/mise/` — `miserc.toml` (`auto_env = true`), `config.toml` (shared tools & settings), `config.linux.toml`, `config.macos.toml`
-  - `.gitconfig`, `.config/git/allowed_signers` — shared Git config (`~/.config/git/air.ini` and `~/.config/git/config.local` are included if present)
+  - `.gitconfig` — shared Git config (`~/.config/git/air.ini` and `~/.config/git/config.local` are included if present)
   - `.config/gh/config.yml` — `gh` preferences (`hosts.yml` stays host-local)
   - `.config/fish/config.fish` — unified interactive shell
   - `.config/nvim/` — Neovim config
@@ -51,4 +51,4 @@ Each top-level directory mirrors `~` and is deployed with `mode = "symlink-each"
 - `~/.config/mise/config.local.toml` — machine-specific tools, settings, and age-encrypted env vars (local `age` key on macOS; TPM 2.0 `age.key_file`, encrypted env vars, and extra Linux tools on LAB).
 - `~/.config/mise/vaults.toml`, `~/.config/mise/recipients.txt`, `~/.config/mise/tpm.txt` — LAB TPM 2.0 vault configuration (strictly outside Git).
 - `~/.config/age/` — host-local `age` identity files (`0700` dir, `0600` key; never committed).
-- `~/.config/git/config.local`, `~/.ssh/config.local`, `~/.config/gh/hosts.yml`, `~/.codex/config.toml`, `~/.gemini/config/mcp_config.json`, `~/.config/opencode/opencode.jsonc`, `~/.config/opencode/service.json` — always host-local and never committed.
+- `~/.config/git/config.local`, `~/.config/git/allowed_signers`, `~/.ssh/config.local`, `~/.config/gh/hosts.yml`, `~/.codex/config.toml`, `~/.gemini/config/mcp_config.json`, `~/.config/opencode/opencode.jsonc`, `~/.config/opencode/service.json` — always host-local and never committed.
